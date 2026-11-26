@@ -234,48 +234,7 @@ conditions can be demonstrated:
 -   MVP per team
 -   Player transfers between teams
 
-## 9. Open Questions and Decisions Before Implementation
-
-The initial brief does not specify the following details. The team
-should agree on them before implementation because they affect data
-modeling and behavior.
-
-1.  **Point update rules:** Are points always added to the current
-    score, or can an organizer also correct or subtract points?
-2.  **Equal player points:** How should players with identical points be
-    ordered in the BST and leaderboard?
-3.  **Team ranking ties:** If multiple teams have the same total points,
-    should they share a rank or use a tie-break rule?
-4.  **Disqualification behavior:** Should disqualified teams and players
-    be permanently deleted, or retained with a disqualified status for
-    history?
-5.  **Player ID uniqueness:** Is the player ID globally unique across
-    the tournament?
-6.  **Team standings display:** Should the application show only the
-    leading team, or a complete team leaderboard?
-7.  **Transfer behavior (optional):** If transfers are implemented, do a
-    player's existing points move with them?
-
-These are product decisions, not requirements established by the
-original brief. They should be resolved and documented rather than
-silently assumed.
-
-## 10. Suggested Development Order
-
-A practical implementation sequence is:
-
-1.  Define the team and player data models and their relationship.
-2.  Implement team and player registration.
-3.  Implement the BST and decide its duplicate-point strategy.
-4.  Implement point updates using remove-and-reinsert in the BST.
-5.  Implement the descending player leaderboard.
-6.  Implement team total calculation and team standings.
-7.  Implement team disqualification and verify that all associated
-    players are excluded from active rankings.
-8.  Add optional features only after the mandatory requirements are
-    working and tested.
-
-## 11. Non-Functional Requirements
+## 9. Non-Functional Requirements
 
 The initial brief does not define specific performance, security,
 persistence, or interface requirements. These should be agreed on
