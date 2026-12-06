@@ -5,7 +5,22 @@ using namespace std;
 void createListTeam(listTeam &L);
 void createNewTeam(infotypeTeam x, addressT &p);
 
-void insertFirstTeam(listTeam &L, addressT p);
+void insertFirstTeam(listTeam &L, addressT p){
+    /*
+   * I.S. Defined the list Team.
+   * F.S. Inserting new Team as first Team.
+  */
+
+  if (L.first == nullptr) {
+    L.first = p;
+    L.last = p;
+  } else {
+    p->next = L.first;
+    L.first->prev = p;
+    L.first = p;
+  }
+}
+
 void insertLastTeam(listTeam &L, addressT p);
 void insertAfterTeam(listTeam &L, addressT &p, addressT &q);
 
