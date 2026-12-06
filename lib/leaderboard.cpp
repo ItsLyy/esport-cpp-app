@@ -29,7 +29,17 @@ leaderboardNode binarySearchPlayerById(leaderboardNode root, int id) {
    * F.S. Searching player by id.
   */
   
-  
+  if (root == nullptr) {
+    return nullptr;
+  }
+
+  if (root->player.id == id) {
+    return root;
+  } else if (root->player.id < id) {
+    return binarySearchPlayerById(root->right, id);
+  } else {
+    return binarySearchPlayerById(root->left, id);
+  }
 }
 
 leaderboardNode binarySearchPlayerByName(leaderboardNode root, std::string name) {
