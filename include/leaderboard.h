@@ -3,12 +3,18 @@
 
 #include "player.h"
 
-typedef struct elmPlayer *leaderboardNode;
+typedef struct elmLeaderboard *leaderboardNode;
+
+struct elmLeaderboard {
+  player player;
+  leaderboardNode left;
+  leaderboardNode right;
+};
 
 void createLeaderboardTree(leaderboardNode &root);
 void displayLeaderboardTree(leaderboardNode root);
 
-void binarySearchPlayerById(leaderboardNode root, int id);
-void binarySearchPlayerByName(leaderboardNode root, std::string name);
+leaderboardNode binarySearchPlayerById(leaderboardNode root, int id);
+leaderboardNode binarySearchPlayerByName(leaderboardNode root, std::string name);
 
 #endif // LEADERBOARD_H_INCLUDED
