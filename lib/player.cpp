@@ -2,10 +2,47 @@
 
 using namespace std;
 
-void createListPlayer(listPlayer &L);
-void createNewPlayer(infotypePlayer x, addressP &p);
+void createListPlayer(listPlayer &L) {
+  /*
+   * I.S. List Player.
+   * F.S. Define List Player with value first and last as nullptr.
+  */
 
-void insertFirstPlayer(listPlayer &L, addressP p);
+  L.first = nullptr;
+  L.last = nullptr;
+}
+
+addressP createNewPlayer(infotypePlayer x) {
+  /*
+   * I.S. Defined the player.
+   * F.S. Creating new player with value info as x, prev and next as nullptr.
+  */
+
+  addressP p = new elmPlayer;
+
+  p->info = x;
+  p->prev = nullptr;
+  p->next = nullptr;
+
+  return p;
+}
+
+void insertFirstPlayer(listPlayer &L, addressP p) {
+  /*
+   * I.S. Defined the list player.
+   * F.S. Inserting new player as first player.
+  */
+
+  if (L.first == nullptr) {
+    L.first = p;
+    L.last = p;
+  } else {
+    p->next = L.first;
+    L.first->prev = p;
+    L.first = p;
+  }
+}
+
 void insertLastPlayer(listPlayer &L, addressP p);
 void insertAfterPlayer(listPlayer &L, addressP &p, addressP &q);
 
