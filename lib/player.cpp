@@ -75,6 +75,19 @@ void insertAfterPlayer(listPlayer &L, addressP p, addressP q) {
   q->next = p;
 }
 
-void deleteFirstPlayer(listPlayer &L, addressP &p);
-void deleteLastPlayer(listPlayer &L, addressP &p);
+void deleteFirstPlayer(listPlayer &L, addressP &p) {
+  /*
+   * I.S. Defined the list player.
+   * F.S. Deleting first player.
+  */
+
+  p = L.first;
+  L.first = L.first->next;
+  L.first->prev = nullptr;
+  p->next = nullptr;
+}
+
+void deleteLastPlayer(listPlayer &L, addressP &p) {
+
+}
 void deleteAfterPlayer(listPlayer &L, addressP &p, addressP &q);
