@@ -22,7 +22,7 @@ addressP createNewPlayer(infotypePlayer x);
 
 void insertFirstPlayer(listPlayer &L, addressP p);
 void insertLastPlayer(listPlayer &L, addressP p);
-void insertAfterPlayer(listPlayer &L, addressP &p, addressP &q);
+void insertAfterPlayer(listPlayer &L, addressP p, addressP q);
 
 void deleteFirstPlayer(listPlayer &L, addressP &p);
 void deleteLastPlayer(listPlayer &L, addressP &p);
