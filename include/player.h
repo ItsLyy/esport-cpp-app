@@ -13,12 +13,12 @@ struct elmPlayer {
     addressP prev, next;
 };
 
-struct list_player{
+struct listPlayer{
     addressP first, last;
 };
 
 void createListPlayer(listPlayer &L);
-void createNewPlayer(infotypePlayer x, addressP &p);
+addressP createNewPlayer(infotypePlayer x);
 
 void insertFirstPlayer(listPlayer &L, addressP p);
 void insertLastPlayer(listPlayer &L, addressP p);
