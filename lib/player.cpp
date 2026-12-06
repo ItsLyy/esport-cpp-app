@@ -43,7 +43,22 @@ void insertFirstPlayer(listPlayer &L, addressP p) {
   }
 }
 
-void insertLastPlayer(listPlayer &L, addressP p);
+void insertLastPlayer(listPlayer &L, addressP p) {
+  /*
+   * I.S. Defined the list player.
+   * F.S. Inserting new player as last player.
+  */
+
+  if (L.first == nullptr) {
+    L.first = p;
+    L.last = p;
+  } else {
+    p->prev = L.last;
+    L.last->next = p;
+    L.last = p;
+  }
+}
+
 void insertAfterPlayer(listPlayer &L, addressP &p, addressP &q);
 
 void deleteFirstPlayer(listPlayer &L, addressP &p);
