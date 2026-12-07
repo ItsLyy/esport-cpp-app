@@ -99,4 +99,20 @@ void deleteLastPlayer(listPlayer &L, addressP &p) {
   p->prev = nullptr;
 }
 
-void deleteAfterPlayer(listPlayer &L, addressP &p, addressP &q);
+void deleteAfterPlayer(listPlayer &L, addressP &p, addressP q) {
+  /*
+   * I.S. Defined the list player and address q; empty address p.
+   * F.S. Deleting player after q
+  */
+
+  if (q->next != nullptr) {
+    p = q->next;
+    if (p->next != nullptr) {
+      q->next = p->next;
+      p->next->prev = q;
+    }
+    
+    p->prev = nullptr;
+    p->next = nullptr;
+  }
+}
