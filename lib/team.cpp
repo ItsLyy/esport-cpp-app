@@ -21,7 +21,21 @@ void insertFirstTeam(listTeam &L, addressT p){
   }
 }
 
-void insertLastTeam(listTeam &L, addressT p);
+void insertLastTeam(listTeam &L, addressT p){
+  /*
+   * I.S. Defined the list Team.
+   * F.S. Inserting new Team as last Team.
+  */
+
+  if (L.first == nullptr) {
+    L.first = p;
+    L.last = p;
+  } else {
+    p->prev = L.last;
+    L.last->next = p;
+    L.last = p;
+  }
+}
 void insertAfterTeam(listTeam &L, addressT &p, addressT &q);
 
 void deleteFirstTeam(listTeam &L, addressT &p);
