@@ -1,0 +1,10 @@
+import hashlib
+from passwords import pos_pw_list 
+
+import correct_pw_hash 
+
+for pw in pos_pw_list:
+    hashed_pw = hashlib.sha256(pw.encode()).hexdigest()
+    if hashed_pw == correct_pw_hash.correct_pw_hash:
+        print(f"Password found: {pw}")
+        break
